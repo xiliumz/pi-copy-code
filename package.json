@@ -1,0 +1,36 @@
+{
+  "name": "pi-copy-code",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Pi extension: press ctrl+y, then a letter, to copy a code block from the last response.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.3.4",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "clipboard",
+    "code-block"
+  ],
+  "files": [
+    "extensions"
+  ],
+  "scripts": {
+    "dev": "pi -e ./extensions/index.ts",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.4.0",
+    "@earendil-works/pi-tui": "^1.4.0",
+    "typescript": "^7.0.2"
+  }
+}
