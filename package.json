@@ -3,7 +3,16 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Pi extension: press ctrl+y, then a letter, to copy a code block from the last response.",
+  "author": "Azaria Beryl",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiliumz/pi-copy-code.git"
+  },
+  "homepage": "https://github.com/xiliumz/pi-copy-code#readme",
+  "bugs": {
+    "url": "https://github.com/xiliumz/pi-copy-code/issues"
+  },
   "packageManager": "pnpm@12.3.4",
   "keywords": [
     "pi-package",
