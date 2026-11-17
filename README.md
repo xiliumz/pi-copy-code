@@ -4,7 +4,7 @@ Press `ctrl+y` in Pi, then a letter. That code block from the last response is o
 
 ## Try it
 
-1. Install: `pi install ~/pria-random/pi-copy-code`
+1. Install: `pi install npm:pi-copy-code`
 2. Ask Pi for something with code blocks
 3. Press `ctrl+y`:
 
