@@ -61,7 +61,7 @@ test("cancelling the picker copies nothing", async () => {
 test("says so when there is nothing to copy", async () => {
   const { copied, notes } = await run([reply("no code")]);
   assert.deepEqual(copied, []);
-  assert.deepEqual(notes, [["info", "No code blocks in recent responses"]]);
+  assert.deepEqual(notes, [["info", "No code blocks in the last response"]]);
 });
 
 test("reports a clipboard failure", async () => {

@@ -38,18 +38,17 @@ export function parseCodeBlocks(markdown: string): CodeBlock[] {
 }
 
 /**
- * Code blocks from the latest assistant turn (all assistant messages after the last
- * user message). Turns without code blocks are skipped, so an older turn is used instead.
+ * Code blocks from the last response: all assistant messages after the last user message.
+ * A user message with no reply yet (just sent) is passed over, so the previous response is used.
  */
 export function latestCodeBlocks(entries: readonly SessionEntry[]): CodeBlock[] {
-  let turn: CodeBlock[][] = [];
+  const turn: CodeBlock[][] = [];
   for (let i = entries.length - 1; i >= 0; i--) {
     const entry = entries[i];
     if (entry.type !== "message") continue;
     const { message } = entry;
     if (message.role === "user") {
-      if (turn.some((blocks) => blocks.length > 0)) break;
-      turn = [];
+      if (turn.length > 0) break;
     } else if (message.role === "assistant") {
       const text = message.content.flatMap((part) => (part.type === "text" ? [part.text] : []));
       turn.unshift(text.flatMap(parseCodeBlocks));

@@ -15,7 +15,7 @@ export function copyCodeBlock(copy: (text: string) => Promise<void>) {
     if (ctx.mode !== "tui") return;
     const blocks = latestCodeBlocks(ctx.sessionManager.getBranch());
     if (blocks.length === 0) {
-      ctx.ui.notify("No code blocks in recent responses", "info");
+      ctx.ui.notify("No code blocks in the last response", "info");
       return;
     }
 

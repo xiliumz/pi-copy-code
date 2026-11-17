@@ -22,7 +22,7 @@ Press `ctrl+y` in Pi, then a letter. That code block from the last response is o
 ## Behavior
 
 - **One block:** copies right away, no picker.
-- **Which response:** every assistant message since your last prompt, including text between tool calls. If that turn has no code blocks, the most recent earlier turn that has some is used.
+- **Which response:** only the last one: every assistant message since your last prompt, including text between tool calls. Inline `code` is not a block. If the last response has no fenced code blocks, you get "No code blocks in the last response".
 - **Letters:** home row first (`a s d f g h j k l`, then `q w e …`). Up to 26 blocks are offered.
 - **Copied text:** the block's contents without the fences. Fences indented inside list items have that indent removed.
 - **Clipboard:** uses Pi's own clipboard helper, so it works wherever Pi's built-in copy works.

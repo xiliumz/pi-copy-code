@@ -46,8 +46,13 @@ test("collects every assistant message of the latest turn in order", () => {
   assert.deepEqual(latestCodeBlocks(entries).map((b) => b.lang), ["b", "c", "d"]);
 });
 
-test("falls back to the most recent turn that has code blocks", () => {
+test("a last response without code blocks gives none, even if an older one had some", () => {
   const entries = [assistant("```a\nx\n```"), user("thanks"), assistant("no code here"), { type: "label" }];
+  assert.deepEqual(latestCodeBlocks(entries), []);
+});
+
+test("a prompt that has no reply yet leaves the previous response in place", () => {
+  const entries = [user("one"), assistant("```a\nx\n```"), user("two"), user("steer")];
   assert.deepEqual(latestCodeBlocks(entries), [{ lang: "a", code: "x" }]);
 });
 
