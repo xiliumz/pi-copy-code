@@ -1,6 +1,6 @@
 {
   "name": "pi-copy-code",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Pi extension: press ctrl+y, then a letter, to copy a code block from the last response.",
   "author": "Azaria Beryl",
